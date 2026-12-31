@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lucasatiq.fastingclock'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.lucasatiq.fastingclock"
+        minSdk 24
+        targetSdk 35
+        def buildNum = System.getenv("GITHUB_RUN_NUMBER")?.toInteger() ?: 1
+        versionCode buildNum
+        versionName "1.0.${buildNum}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
