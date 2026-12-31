@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Fasting Clock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#943C24',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#B45339',
+            'light-on-primary-container': '#FFF2F0',
+            'light-secondary': '#47654B',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#C6E9C7',
+            'light-on-secondary-container': '#1A361F',
+            'light-tertiary': '#006260',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#C9FFFC',
+            'light-on-tertiary-container': '#003736',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FDF9F3',
+            'light-on-background': '#1C1C18',
+            'light-surface': '#FDF9F3',
+            'light-surface-dim': '#DDDAD4',
+            'light-surface-bright': '#FDF9F3',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F7F3ED',
+            'light-surface-container': '#F1EDE7',
+            'light-surface-container-high': '#EBE8E2',
+            'light-surface-container-highest': '#E6E2DC',
+            'light-on-surface': '#1C1C18',
+            'light-surface-variant': '#F9DCD5',
+            'light-on-surface-variant': '#56423D',
+            'light-outline': '#89726C',
+            'light-outline-variant': '#DCC0BA',
+            'light-inverse-surface': '#31302D',
+            'light-inverse-on-surface': '#F4F0EA',
+            'light-inverse-primary': '#FFB4A1',
+            'dark-primary': '#FFB4A1',
+            'dark-on-primary': '#5F1502',
+            'dark-primary-container': '#B45339',
+            'dark-on-primary-container': '#FFF2F0',
+            'dark-secondary': '#ADCFAF',
+            'dark-on-secondary': '#1A361F',
+            'dark-secondary-container': '#325037',
+            'dark-on-secondary-container': '#C9EBCA',
+            'dark-tertiary': '#78D6D3',
+            'dark-on-tertiary': '#003736',
+            'dark-tertiary-container': '#007D7B',
+            'dark-on-tertiary-container': '#C9FFFC',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#141310',
+            'dark-on-background': '#E6E2DC',
+            'dark-surface': '#141310',
+            'dark-surface-dim': '#141310',
+            'dark-surface-bright': '#3A3935',
+            'dark-surface-container-lowest': '#0F0E0B',
+            'dark-surface-container-low': '#1C1C18',
+            'dark-surface-container': '#20201C',
+            'dark-surface-container-high': '#2B2A26',
+            'dark-surface-container-highest': '#363531',
+            'dark-on-surface': '#E6E2DC',
+            'dark-surface-variant': '#56423D',
+            'dark-on-surface-variant': '#DCC0BA',
+            'dark-outline': '#A48B85',
+            'dark-outline-variant': '#56423D',
+            'dark-inverse-surface': '#E6E2DC',
+            'dark-inverse-on-surface': '#31302D',
+            'dark-inverse-primary': '#9D4229',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Crimson Pro"', 'Georgia', 'serif'],
+            'headline': ['"Crimson Pro"', 'Georgia', 'serif'],
+            'title': ['"Andika"', 'system-ui', 'sans-serif'],
+            'body': ['"Andika"', 'system-ui', 'sans-serif'],
+            'label': ['"Andika"', 'system-ui', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '240ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .origin-btn { position: relative; overflow: hidden; --ox: 50%; --oy: 50%; }
+    .origin-btn::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle 90px at var(--ox) var(--oy), currentColor, transparent 70%); transition: opacity 220ms ease-out; }
+    .origin-btn:hover::after { opacity: 0.08; }
+    .origin-btn:active::after { opacity: 0.16; }
+    @keyframes panelIn { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 18px)); } to { opacity: 1; transform: translateX(0); } }
+    .panel-enter { animation: panelIn 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-lg relative">
+
+    <!-- Persistent App Header -->
+    <header class="flex items-start justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">My Fasting Clock</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Free. No account or subscription.</p>
+      </div>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle light or dark theme"
+        class="shrink-0 inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-[0.96]"
+      >
+        <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- TAB 1: Clock & Today's Logs -->
+      <div role="tabpanel" id="panel-clock" aria-labelledby="tab-clock" class="flex flex-col gap-gutter-lg">
+        <!-- Focused Hero Dial -->
+        <section aria-label="Fasting timer" class="flex flex-col items-center gap-gutter-md py-gutter-sm">
+          <!-- Plan Selector Pills -->
+          <div role="tablist" aria-label="Fasting plan" class="relative w-full grid grid-cols-3 p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div id="plan-glide" aria-hidden="true" class="absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-full bg-light-primary dark:bg-dark-primary transition-transform duration-surface-enter ease-surface-enter pointer-events-none" style="transform: translateX(100%)"></div>
+            <button role="tab" type="button" data-plan="12" aria-selected="false" tabindex="-1" class="plan-pill relative z-10 min-h-[40px] px-gutter-sm rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">12:12</button>
+            <button role="tab" type="button" data-plan="14" aria-selected="true" tabindex="0" class="plan-pill relative z-10 min-h-[40px] px-gutter-sm rounded-full font-label text-label-lg text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">14:10</button>
+            <button role="tab" type="button" data-plan="16" aria-selected="false" tabindex="-1" class="plan-pill relative z-10 min-h-[40px] px-gutter-sm rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">16:8</button>
+          </div>
+
+          <!-- Circular Dial -->
+          <div class="relative w-[236px] h-[236px] flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="96" fill="none" stroke-width="14" class="stroke-light-surface-container-high dark:stroke-dark-surface-container-high" />
+              <circle id="dial-arc" cx="110" cy="110" r="96" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" class="stroke-light-primary dark:stroke-dark-primary transition-all duration-300" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-gutter-md gap-gutter-xs">
+              <span id="fast-status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                Ready
+              </span>
+              <div id="dial-time" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                00:00:00
+              </div>
+              <p id="goal-time-text" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                End dinner by 9 pm
+              </p>
+            </div>
+          </div>
+
+          <!-- Editable Start Time + Primary Action -->
+          <div class="w-full flex flex-col gap-gutter-sm">
+            <div id="start-time-row" hidden class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+              <label for="fast-start-input" class="flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                <span>Started</span>
+              </label>
+              <input id="fast-start-input" type="datetime-local" class="min-h-[40px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">
+            </div>
+            <button
+              id="fast-action-btn"
+              type="button"
+              class="origin-btn w-full inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change active:scale-[0.98]"
+            >
+              <span id="fast-progress-fill" aria-hidden="true" class="absolute inset-y-0 left-0 w-full bg-light-primary dark:bg-dark-primary transition-[width,background-color] duration-300 ease-out" style="width:100%"></span>
+              <span id="fast-action-label" class="relative z-10">Start fast</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Water Today Strip -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Water today</h2>
+            <p id="water-label" class="font-body text-body-sm text-light-secondary dark:text-dark-secondary tabular-nums">0 glasses</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="water-remove" type="button" aria-label="Remove a glass" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[20px]">remove</span>
+            </button>
+            <button id="water-add" type="button" aria-label="Add a glass" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container">
+              <span class="material-symbols-outlined text-[20px]">add</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Meals Today -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-baseline justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Meals today</h2>
+            <span id="meals-total" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums"></span>
+          </header>
+
+          <form id="meal-form" class="flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <input id="meal-food" type="text" required placeholder="What you ate" aria-label="Food" class="col-span-2 min-h-[44px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 font-body text-body-sm">
+              <input id="meal-kcal" type="number" min="0" inputmode="numeric" placeholder="kcal" aria-label="Calories (optional)" class="col-span-1 min-h-[44px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 font-body text-body-sm tabular-nums">
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add meal</span>
+            </button>
+          </form>
+
+          <ul id="meal-list" class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></ul>
+        </article>
+      </div>
+
+      <!-- TAB 2: 14:10 Meal Plan & Eating-Out Guide -->
+      <div role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden class="flex flex-col gap-gutter-lg">
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <header>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Daily plan (14:10)</h2>
+          </header>
+          <ul class="flex flex-col gap-gutter-sm divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <li class="pt-gutter-xs first:pt-0 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">9 pm to 11 am · Fast</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Water, or tea or coffee without milk and sugar. Sleep 7 to 8 hours.</p>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">11 am · First meal</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">2 boiled eggs or an omelette in little oil, 1 roti, plain yogurt, cucumber.</p>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">3 pm · Lunch</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1 to 2 roti or 1 cup rice, a palm-sized portion of chicken, fish or 1 bowl daal, plenty of salad.</p>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">5 pm · Snack if hungry</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1 fruit, or a handful of roasted chana.</p>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">8 to 9 pm · Dinner</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Sabzi with chicken or daal, 1 roti, salad.</p>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Every day</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">30 minutes of brisk walking.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <header>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">When you eat outside</h2>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-sm rounded-md bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Choose</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Chicken tikka, seekh kebab, grilled fish, daal, salad, raita, tandoori roti.</p>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-light-surface-variant/60 dark:bg-dark-surface-variant/40 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Limit to once a week</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Biryani, karahi with lots of oil, paratha, burgers, pizza, fries, samosa, pakora.</p>
+            </div>
+            <div class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Swap</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Soft drinks and sweet lassi for water or unsweetened lassi. Naan for 1 tandoori roti.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 3: Profile & History -->
+      <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden class="flex flex-col gap-gutter-lg">
+        <!-- Atiqur Rahman Calorie & BMI Calculator -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Atiqur Rahman</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Goal: lose weight steadily, about 0.5 kg a week.</p>
+          </header>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Age</span>
+              <input id="calc-age" type="number" min="18" max="100" value="25" inputmode="numeric" class="w-full min-h-[44px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weight (kg)</span>
+              <input id="calc-weight" type="number" min="30" max="250" step="0.1" value="93" inputmode="decimal" class="w-full min-h-[44px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Height (cm)</span>
+              <input id="calc-height" type="number" min="120" max="220" placeholder="cm" inputmode="numeric" class="w-full min-h-[44px] px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums">
+            </label>
+          </div>
+
+          <button id="calc-btn" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">
+            Calculate
+          </button>
+
+          <p id="calc-msg" class="font-body text-body-sm text-light-error dark:text-dark-error" hidden></p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">BMI</span>
+              <span id="bmi-out" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">--</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily kcal target</span>
+              <span id="kcal-out" class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">--</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Past Fasts -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+          <header>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Past fasts</h2>
+          </header>
+          <ul id="past-fasts-list" class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></ul>
+        </article>
+
+        <!-- Safety Disclaimer -->
+        <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Check with a doctor before fasting if you have diabetes or take medicine for blood sugar, are pregnant or breastfeeding, are under 18, or have had an eating disorder. Stop and eat if you feel faint or unwell. Your entries stay in this browser.
+          </p>
+        </footer>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 px-page-margin pb-gutter-sm pt-gutter-xs bg-light-surface/95 dark:bg-dark-surface/95 border-t border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-sm">
+      <div role="tablist" aria-label="App sections" class="relative grid grid-cols-3">
+        <div id="nav-glide" aria-hidden="true" class="absolute inset-y-0 left-0 w-1/3 rounded-md bg-light-surface-variant dark:bg-dark-surface-variant transition-transform duration-surface-enter ease-surface-enter pointer-events-none" style="transform: translateX(0%)"></div>
+        <button role="tab" type="button" id="tab-clock" aria-selected="true" aria-controls="panel-clock" tabindex="0" class="nav-tab origin-btn relative z-10 flex flex-col items-center justify-center gap-gutter-xs min-h-[52px] py-gutter-xs px-gutter-sm rounded-md text-light-primary dark:text-dark-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+          <span>Clock</span>
+        </button>
+        <button role="tab" type="button" id="tab-plan" aria-selected="false" aria-controls="panel-plan" tabindex="-1" class="nav-tab origin-btn relative z-10 flex flex-col items-center justify-center gap-gutter-xs min-h-[52px] py-gutter-xs px-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+          <span>Plan</span>
+        </button>
+        <button role="tab" type="button" id="tab-profile" aria-selected="false" aria-controls="panel-profile" tabindex="-1" class="nav-tab origin-btn relative z-10 flex flex-col items-center justify-center gap-gutter-xs min-h-[52px] py-gutter-xs px-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>Profile</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const KEY = 'fastclock';
+      let s = { plan: 14, start: null, history: [], day: '', water: 0, meals: [], age: 25, kg: 93, cm: '', theme: '' };
+      try { Object.assign(s, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+      if (![12, 14, 16].includes(s.plan)) s.plan = 14;
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+      const pad = n => String(n).padStart(2, '0');
+      const when = t => new Date(t).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      const toLocal = t => new Date(t - new Date(t).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      let targetKcal = null;
+
+      function applyTheme() {
+        const dark = s.theme ? s.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+        $('theme-icon').textContent = dark ? 'light_mode' : 'dark_mode';
+      }
+      $('theme-toggle').onclick = () => {
+        s.theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        save(); applyTheme();
+      };
+
+      document.addEventListener('pointermove', e => {
+        const b = e.target.closest('.origin-btn');
+        if (!b) return;
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--ox', (e.clientX - r.left) + 'px');
+        b.style.setProperty('--oy', (e.clientY - r.top) + 'px');
+      });
+
+      let activeTabIdx = 0;
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const panels = ['panel-clock', 'panel-plan', 'panel-profile'].map(id => $(id));
+      navTabs.forEach((tab, idx) => {
+        tab.onclick = () => {
+          if (idx === activeTabIdx) return;
+          const dir = idx > activeTabIdx ? 1 : -1;
+          activeTabIdx = idx;
+          const targetId = tab.getAttribute('aria-controls');
+          $('nav-glide').style.transform = 'translateX(' + (idx * 100) + '%)';
+          navTabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('text-light-primary', active);
+            t.classList.toggle('dark:text-dark-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+            t.classList.toggle('dark:text-dark-on-surface-variant', !active);
+          });
+          panels.forEach(p => {
+            const show = p.id === targetId;
+            p.hidden = !show;
+            p.classList.remove('panel-enter');
+            if (show) {
+              p.style.setProperty('--dir', dir);
+              void p.offsetWidth;
+              p.classList.add('panel-enter');
+            }
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+
+      function newDay() {
+        const d = new Date().toDateString();
+        if (s.day !== d) { s.day = d; s.water = 0; s.meals = []; save(); draw(); }
+      }
+
+      function tick() {
+        const goal = s.plan * 3600e3;
+        const el = s.start ? Math.max(0, Date.now() - s.start) : 0;
+        const t = Math.floor(el / 1000);
+        const done = el >= goal;
+        $('dial-time').textContent = pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t / 60) % 60) + ':' + pad(t % 60);
+        const arc = $('dial-arc');
+        const pct = Math.min(el / goal, 1);
+        const pctNum = Math.round(pct * 100);
+        arc.style.strokeDashoffset = 100 * (1 - pct);
+        arc.style.visibility = s.start ? 'visible' : 'hidden';
+        arc.classList.toggle('stroke-light-secondary', done);
+        arc.classList.toggle('dark:stroke-dark-secondary', done);
+        arc.classList.toggle('stroke-light-primary', !done);
+        arc.classList.toggle('dark:stroke-dark-primary', !done);
+        const planLabel = s.plan + ':' + (24 - s.plan);
+        $('fast-status').textContent = !s.start ? 'Ready · ' + planLabel : done ? 'Goal reached!' : 'Fasting · ' + planLabel;
+
+        const btn = $('fast-action-btn');
+        const fill = $('fast-progress-fill');
+        const lbl = $('fast-action-label');
+        if (s.start) {
+          btn.className = 'origin-btn w-full inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface dark:bg-dark-surface-container-high dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change active:scale-[0.98]';
+          fill.style.width = (pct * 100).toFixed(1) + '%';
+          fill.className = 'absolute inset-y-0 left-0 transition-[width,background-color] duration-300 ease-out ' + (done ? 'bg-light-secondary/30 dark:bg-dark-secondary/30' : 'bg-light-primary/25 dark:bg-dark-primary/25');
+          lbl.textContent = done ? 'Goal reached · End fast' : 'End fast · ' + pctNum + '%';
+        } else {
+          btn.className = 'origin-btn w-full inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change active:scale-[0.98]';
+          fill.style.width = '100%';
+          fill.className = 'absolute inset-y-0 left-0 bg-light-primary dark:bg-dark-primary transition-[width,background-color] duration-300 ease-out';
+          lbl.textContent = 'Start fast';
+        }
+      }
+
+      function draw() {
+        const planIdx = [12, 14, 16].indexOf(s.plan);
+        $('plan-glide').style.transform = 'translateX(' + (Math.max(0, planIdx) * 100) + '%)';
+        document.querySelectorAll('.plan-pill').forEach(p => {
+          const selected = +p.dataset.plan === s.plan;
+          p.setAttribute('aria-selected', selected ? 'true' : 'false');
+          p.setAttribute('tabindex', selected ? '0' : '-1');
+          p.classList.toggle('text-light-on-primary', selected);
+          p.classList.toggle('dark:text-dark-on-primary', selected);
+          p.classList.toggle('text-light-on-surface-variant', !selected);
+          p.classList.toggle('dark:text-dark-on-surface-variant', !selected);
+        });
+
+        $('fast-action-label').textContent = s.start ? 'End fast' : 'Start fast';
+        $('goal-time-text').textContent = s.start
+          ? 'Goal: ' + when(s.start + s.plan * 3600e3)
+          : 'End dinner by 9 pm for ' + s.plan + ':' + (24 - s.plan);
+
+        $('start-time-row').hidden = !s.start;
+        if (s.start) {
+          $('fast-start-input').value = toLocal(s.start);
+          $('fast-start-input').max = toLocal(Date.now());
+        }
+
+        $('water-label').textContent = s.water + (s.water === 1 ? ' glass' : ' glasses');
+
+        const mealList = $('meal-list');
+        mealList.replaceChildren();
+        let sum = 0;
+        s.meals.forEach((m, i) => {
+          sum += +m.kcal || 0;
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm flex items-center justify-between gap-gutter-sm';
+          const info = document.createElement('div');
+          info.className = 'flex flex-col';
+          const name = document.createElement('span');
+          name.className = 'font-body text-body-md text-light-on-surface dark:text-dark-on-surface';
+          name.textContent = m.food;
+          const cal = document.createElement('span');
+          cal.className = 'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums';
+          cal.textContent = m.kcal ? m.kcal + ' kcal' : 'No kcal logged';
+          info.append(name, cal);
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.setAttribute('aria-label', 'Delete meal');
+          del.className = 'shrink-0 inline-flex items-center justify-center w-[40px] h-[40px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container';
+          del.innerHTML = '<span class="material-symbols-outlined text-[18px]">delete</span>';
+          del.onclick = () => { s.meals.splice(i, 1); save(); draw(); };
+          li.append(info, del);
+          mealList.append(li);
+        });
+        $('meals-total').textContent = s.meals.length
+          ? sum + ' kcal' + (targetKcal ? ' / ~' + targetKcal : ' total')
+          : '';
+
+        const histList = $('past-fasts-list');
+        histList.replaceChildren();
+        if (!s.history.length) {
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          li.textContent = 'Your finished fasts will appear here.';
+          histList.append(li);
+        } else {
+          s.history.forEach((h, i) => {
+            const li = document.createElement('li');
+            li.className = 'py-gutter-sm flex items-center justify-between gap-gutter-sm';
+            const info = document.createElement('div');
+            info.className = 'flex flex-col';
+            const dur = document.createElement('span');
+            dur.className = 'font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums';
+            dur.textContent = ((h.end - h.start) / 3600e3).toFixed(1) + ' h · ' + h.plan + ':' + (24 - h.plan);
+            const dt = document.createElement('span');
+            dt.className = 'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+            dt.textContent = when(h.end);
+            info.append(dur, dt);
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.setAttribute('aria-label', 'Delete fast');
+            del.className = 'shrink-0 inline-flex items-center justify-center w-[40px] h-[40px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container';
+            del.innerHTML = '<span class="material-symbols-outlined text-[18px]">delete</span>';
+            del.onclick = () => { s.history.splice(i, 1); save(); draw(); };
+            li.append(info, del);
+            histList.append(li);
+          });
+        }
+        tick();
+      }
+
+      document.querySelectorAll('.plan-pill').forEach(p => {
+        p.onclick = () => { s.plan = +p.dataset.plan; save(); draw(); };
+      });
+
+      $('fast-action-btn').onclick = () => {
+        if (s.start) {
+          const now = Date.now();
+          if (now - s.start >= 60000) {
+            s.history.unshift({ start: s.start, end: now, plan: s.plan });
+            s.history = s.history.slice(0, 14);
+          }
+          s.start = null;
+        } else {
+          s.start = Date.now();
+        }
+        save(); draw();
+      };
+
+      $('fast-start-input').onchange = () => {
+        const v = Date.parse($('fast-start-input').value);
+        if (!isNaN(v) && v <= Date.now()) { s.start = v; save(); draw(); }
+      };
+
+      $('water-add').onclick = () => { s.water++; save(); draw(); };
+      $('water-remove').onclick = () => { s.water = Math.max(0, s.water - 1); save(); draw(); };
+
+      $('meal-form').onsubmit = e => {
+        e.preventDefault();
+        const food = $('meal-food').value.trim();
+        if (!food) return;
+        s.meals.unshift({ food, kcal: $('meal-kcal').value.trim() });
+        e.target.reset();
+        save(); draw();
+      };
+
+      function calc() {
+        const a = +$('calc-age').value;
+        const w = +$('calc-weight').value;
+        const h = +$('calc-height').value;
+        const msg = $('calc-msg');
+        if (!(a >= 18 && a <= 100 && w >= 30 && w <= 250 && h >= 120 && h <= 220)) {
+          msg.textContent = 'Enter age (18–100), weight (30–250 kg), and height (120–220 cm).';
+          msg.hidden = false;
+          return;
+        }
+        msg.hidden = true;
+        s.age = a; s.kg = w; s.cm = h; save();
+        const bmi = w / (h / 100) ** 2;
+        targetKcal = Math.max(1500, Math.round(((10 * w + 6.25 * h - 5 * a + 5) * 1.3 - 500) / 50) * 50);
+        $('bmi-out').textContent = bmi.toFixed(1);
+        $('kcal-out').textContent = targetKcal.toLocaleString() + ' kcal';
+        draw();
+      }
+      $('calc-btn').onclick = calc;
+      $('calc-age').value = s.age || 25;
+      $('calc-weight').value = s.kg || 93;
+      if (s.cm) { $('calc-height').value = s.cm; calc(); }
+
+      applyTheme();
+      newDay();
+      draw();
+      setInterval(() => { newDay(); tick(); }, 1000);
+    })();
+  </script>
+</body>
+</html>
