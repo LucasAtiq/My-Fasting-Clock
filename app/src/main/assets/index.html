@@ -141,6 +141,11 @@
     .origin-btn:active::after { opacity: 0.16; }
     @keyframes panelIn { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 18px)); } to { opacity: 1; transform: translateX(0); } }
     .panel-enter { animation: panelIn 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    :focus-visible { outline: 2px solid #943C24; outline-offset: 2px; }
+    .dark :focus-visible { outline-color: #FFB4A1; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
@@ -253,37 +258,70 @@
         </article>
       </div>
 
-      <!-- TAB 2: 14:10 Meal Plan & Eating-Out Guide -->
+      <!-- TAB 2: 14:10 Meal Plan, Water Schedule & Alarms -->
       <div role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden class="flex flex-col gap-gutter-lg">
+        <!-- Alarms & Reminders -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Alarms &amp; reminders</h2>
+              <p id="alarm-status" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-live="polite">Off</p>
+            </div>
+            <button id="alarm-enable-btn" type="button" class="origin-btn shrink-0 min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Enable</button>
+          </header>
+          <ul id="alarm-list" class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm"></ul>
+          <button id="alarm-test-btn" type="button" class="origin-btn w-full min-h-[40px] rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Test alarm sound</button>
+        </article>
+
+        <!-- Daily Meal Plan (When & How Much) -->
         <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
           <header>
             <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Daily plan (14:10)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">When to eat &amp; how much (~1,650 kcal total)</p>
           </header>
           <ul class="flex flex-col gap-gutter-sm divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
             <li class="pt-gutter-xs first:pt-0 flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">9 pm to 11 am · Fast</span>
-              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Water, or tea or coffee without milk and sugar. Sleep 7 to 8 hours.</p>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">9:00 PM – 11:00 AM · Fast (14 h)</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Only water, or black tea/coffee without milk and sugar. Sleep 7–8 hours.</p>
             </li>
             <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">11 am · First meal</span>
-              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">2 boiled eggs or an omelette in little oil, 1 roti, plain yogurt, cucumber.</p>
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">11:00 AM · First meal (~450 kcal)</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">2 boiled eggs (or omelette in 1 tsp oil), 1 medium roti (~60 g), ½ cup plain yogurt, 1 cucumber.</p>
             </li>
             <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">3 pm · Lunch</span>
-              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1 to 2 roti or 1 cup rice, a palm-sized portion of chicken, fish or 1 bowl daal, plenty of salad.</p>
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">3:00 PM · Lunch (~600 kcal)</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1–2 medium roti OR 1 cup cooked rice, 1 palm-sized chicken/fish (~120 g) or 1 bowl daal, 1 big bowl salad.</p>
             </li>
             <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">5 pm · Snack if hungry</span>
-              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1 fruit, or a handful of roasted chana.</p>
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">5:00 PM · Snack (~150 kcal)</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1 medium fruit (apple/guava) OR 1 handful roasted chana (~30 g).</p>
             </li>
             <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">8 to 9 pm · Dinner</span>
-              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">Sabzi with chicken or daal, 1 roti, salad.</p>
+              <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">8:00 – 9:00 PM · Dinner (~450 kcal)</span>
+              <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">1 bowl sabzi + chicken/daal (~100 g), 1 medium roti, salad. Finish by 9:00 PM.</p>
             </li>
             <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Every day</span>
               <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">30 minutes of brisk walking.</p>
             </li>
+          </ul>
+        </article>
+
+        <!-- Water Schedule -->
+        <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+          <header>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Water schedule</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target: 8–10 glasses (~2.5 L) a day</p>
+          </header>
+          <ul class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm">
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">7:30 AM</b><br>1 glass on waking</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">10:30 AM</b><br>1 glass before meal</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">12:30 PM</b><br>1 glass mid-day</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">2:30 PM</b><br>1 glass before lunch</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">4:30 PM</b><br>1 glass afternoon</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">6:30 PM</b><br>1 glass evening</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">7:45 PM</b><br>1 glass before dinner</li>
+            <li class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container"><b class="tabular-nums">9:30 PM</b><br>1 glass after dinner</li>
           </ul>
         </article>
 
@@ -310,10 +348,10 @@
 
       <!-- TAB 3: Profile & History -->
       <div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden class="flex flex-col gap-gutter-lg">
-        <!-- Atiqur Rahman Calorie & BMI Calculator -->
+        <!-- Atique Ur Rehman Calorie & BMI Calculator -->
         <article class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
           <header class="flex flex-col gap-gutter-xs">
-            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Atiqur Rahman</h2>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Atique Ur Rehman</h2>
             <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Goal: lose weight steadily, about 0.5 kg a week.</p>
           </header>
 
@@ -367,6 +405,15 @@
       </div>
 
     </main>
+
+    <!-- In-app Alarm Toast -->
+    <div id="alarm-toast" role="status" aria-live="polite" hidden class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-[358px] rounded-lg border border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-high p-gutter-md shadow-lg flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <span id="alarm-toast-title" class="font-label text-label-lg text-light-primary dark:text-dark-primary">Reminder</span>
+        <span id="alarm-toast-msg" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></span>
+      </div>
+      <button id="alarm-toast-close" type="button" class="shrink-0 min-h-[36px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">OK</button>
+    </div>
 
     <!-- Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 px-page-margin pb-gutter-sm pt-gutter-xs bg-light-surface/95 dark:bg-dark-surface/95 border-t border-light-outline-variant dark:border-dark-outline-variant backdrop-blur-sm">
@@ -521,6 +568,12 @@
         const mealList = $('meal-list');
         mealList.replaceChildren();
         let sum = 0;
+        if (!s.meals.length) {
+          const empty = document.createElement('li');
+          empty.className = 'py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          empty.textContent = 'No meals logged today yet. Add your first meal above.';
+          mealList.append(empty);
+        }
         s.meals.forEach((m, i) => {
           sum += +m.kcal || 0;
           const li = document.createElement('li');
@@ -638,10 +691,103 @@
       $('calc-weight').value = s.kg || 93;
       if (s.cm) { $('calc-height').value = s.cm; calc(); }
 
+      // --- Alarms & Reminders ---
+      const DEFAULT_ALARMS = [
+        { id: 'w1', time: '07:30', label: 'Water (1 glass)', msg: 'Drink 1 glass of water on waking.', on: true },
+        { id: 'w2', time: '10:30', label: 'Water before meal', msg: 'Drink 1 glass of water before breaking fast.', on: true },
+        { id: 'm1', time: '11:00', label: 'First meal (~450 kcal)', msg: '2 eggs, 1 roti, yogurt & cucumber.', on: true },
+        { id: 'w3', time: '12:30', label: 'Water (1 glass)', msg: 'Stay hydrated — drink 1 glass of water.', on: true },
+        { id: 'w4', time: '14:30', label: 'Water before lunch', msg: 'Drink 1 glass of water before lunch.', on: true },
+        { id: 'm2', time: '15:00', label: 'Lunch (~600 kcal)', msg: '1–2 roti or rice, chicken/fish/daal & salad.', on: true },
+        { id: 'w5', time: '16:30', label: 'Water (1 glass)', msg: 'Drink 1 glass of water.', on: true },
+        { id: 'm3', time: '17:00', label: 'Snack (~150 kcal)', msg: '1 fruit or handful of roasted chana.', on: true },
+        { id: 'w6', time: '18:30', label: 'Water (1 glass)', msg: 'Drink 1 glass of water.', on: true },
+        { id: 'w7', time: '19:45', label: 'Water before dinner', msg: 'Drink 1 glass of water before dinner.', on: true },
+        { id: 'm4', time: '20:00', label: 'Dinner (~450 kcal)', msg: 'Sabzi with chicken/daal, 1 roti & salad.', on: true },
+        { id: 'f1', time: '21:00', label: 'Start 14:10 fast', msg: 'Stop eating. Only water, black tea or coffee.', on: true },
+        { id: 'w8', time: '21:30', label: 'Last water (1 glass)', msg: 'Drink 1 glass of water before sleep.', on: true },
+      ];
+      if (!s.alarms) s.alarms = {};
+      if (typeof s.alarmsOn !== 'boolean') s.alarmsOn = false;
+      let firedToday = {};
+
+      function beep() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 660;
+          g.gain.setValueAtTime(0.15, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+      function fireAlarm(title, msg) {
+        beep();
+        $('alarm-toast-title').textContent = title;
+        $('alarm-toast-msg').textContent = msg;
+        $('alarm-toast').hidden = false;
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification(title, { body: msg }); } catch (e) {}
+        }
+      }
+      function renderAlarms() {
+        $('alarm-status').textContent = s.alarmsOn ? 'Active (checks every 30 s while open)' : 'Off — tap Enable for alerts';
+        $('alarm-enable-btn').textContent = s.alarmsOn ? 'Turn off' : 'Enable';
+        const list = $('alarm-list');
+        list.replaceChildren();
+        DEFAULT_ALARMS.forEach(a => {
+          const on = s.alarms[a.id] !== undefined ? s.alarms[a.id] : a.on;
+          const li = document.createElement('li');
+          li.className = 'py-gutter-sm flex items-center justify-between gap-gutter-sm';
+          const info = document.createElement('div');
+          info.innerHTML = '<div class="font-bold tabular-nums"></div><div class="text-light-on-surface-variant dark:text-dark-on-surface-variant"></div>';
+          const [h, m] = a.time.split(':').map(Number);
+          const t12 = ((h % 12) || 12) + ':' + pad(m) + (h >= 12 ? ' PM' : ' AM');
+          info.children[0].textContent = t12 + ' · ' + a.label;
+          info.children[1].textContent = a.msg;
+          const toggle = document.createElement('input');
+          toggle.type = 'checkbox';
+          toggle.checked = on;
+          toggle.setAttribute('aria-label', 'Toggle ' + a.label);
+          toggle.className = 'w-5 h-5 accent-[#943C24] dark:accent-[#FFB4A1] shrink-0';
+          toggle.onchange = () => { s.alarms[a.id] = toggle.checked; save(); };
+          li.append(info, toggle);
+          list.append(li);
+        });
+      }
+      $('alarm-enable-btn').onclick = () => {
+        s.alarmsOn = !s.alarmsOn;
+        save();
+        if (s.alarmsOn && 'Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
+        renderAlarms();
+      };
+      $('alarm-test-btn').onclick = () => fireAlarm('Test alarm', 'Alarms & water reminders are working!');
+      $('alarm-toast-close').onclick = () => { $('alarm-toast').hidden = true; };
+
+      function checkAlarms() {
+        if (!s.alarmsOn) return;
+        const now = new Date();
+        const hhmm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        const keyDay = now.toDateString();
+        DEFAULT_ALARMS.forEach(a => {
+          const on = s.alarms[a.id] !== undefined ? s.alarms[a.id] : a.on;
+          const fk = keyDay + '_' + a.id;
+          if (on && a.time === hhmm && !firedToday[fk]) {
+            firedToday[fk] = true;
+            fireAlarm(a.label, a.msg);
+          }
+        });
+      }
+
       applyTheme();
       newDay();
       draw();
+      renderAlarms();
       setInterval(() => { newDay(); tick(); }, 1000);
+      setInterval(checkAlarms, 30000);
     })();
   </script>
 </body>
